@@ -2,8 +2,10 @@
 
 Tes buta warna online berbasis piring Ishihara yang di-generate secara prosedural menggunakan Canvas API. Gratis, cepat, dan tidak memerlukan backend.
 
+## [LINK LIVE KLIK DISINI OM](https://agusadhitama.github.io/color-vision-test/)
+
 ## Fitur
-- 20 piring Ishihara yang di-generate otomatis (bukan gambar statis)
+- 20 piring Ishihara yang di generate otomatis (bukan gambar statis)
 - Deteksi 3 tipe: Protan (merah), Deutan (hijau), Tritan (biru-kuning)
 - Hasil breakdown per tipe dengan visualisasi
 - Mode aksesibilitas (teks alternatif untuk setiap piring)
@@ -20,12 +22,6 @@ color-vision-test/
 ├── quiz.js      plate generator + quiz engine
 └── README.md
 ```
-
-## Deploy ke GitHub Pages
-1. Buat repo baru di GitHub
-2. Upload ketiga file (index.html, style.css, quiz.js)
-3. Masuk ke Settings → Pages → pilih branch `main`
-4. Site akan live di `https://agusadhitama.github.io/nama-repo`
 
 ## Tech Stack
 - HTML5 Canvas API (Ishihara plate generator)
