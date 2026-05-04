@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tes Buta Warna - Ishihara Digital</title>
+  <meta name="description" content="Tes buta warna online berbasis piring Ishihara yang di-generate secara prosedural. Gratis, cepat, dan akurat." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SCREEN: INTRO -->
+  <div id="screen-intro" class="screen active">
+    <div class="intro-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+    <div class="intro-content">
+      <div class="badge-tag">Ishihara Digital · v1.0</div>
+      <h1 class="intro-title">Tes Buta<br/><span class="accent">Warna</span></h1>
+      <p class="intro-desc">
+        Uji kemampuan penglihatan warnamu dengan 20 piring Ishihara yang di-generate secara prosedural. 
+        Deteksi dini buta warna protan, deutan, dan tritan.
+      </p>
+      <div class="intro-stats">
+        <div class="stat"><span class="stat-num">20</span><span class="stat-label">Soal</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">3</span><span class="stat-label">Tipe Deteksi</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">~5</span><span class="stat-label">Menit</span></div>
+      </div>
+      <div class="intro-disclaimer">
+        <span class="disclaimer-icon">⚠</span>
+        Ini bukan diagnosis medis. Untuk kepastian, konsultasikan ke dokter mata.
+      </div>
+      <button class="btn-primary" id="btn-start">Mulai Tes</button>
+      <div class="intro-accessibility">
+        <label class="toggle-label">
+          <input type="checkbox" id="toggle-a11y" />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          Mode aksesibilitas (tampilkan teks alternatif)
+        </label>
+      </div>
+    </div>
+    <div class="intro-preview">
+      <canvas id="preview-plate" width="300" height="300" aria-hidden="true"></canvas>
+    </div>
+  </div>
+
+  <!-- SCREEN: QUIZ -->
+  <div id="screen-quiz" class="screen">
+    <header class="quiz-header">
+      <div class="quiz-logo">CVT</div>
+      <div class="quiz-progress-wrap">
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="quiz-progress-label" id="progress-label">0 / 20</div>
+      </div>
+      <div class="quiz-score-wrap">
+        <span class="quiz-score-label">Benar</span>
+        <span class="quiz-score-num" id="live-score">0</span>
+      </div>
+    </header>
+
+    <main class="quiz-main">
+      <div class="plate-container">
+        <canvas id="quiz-plate" width="320" height="320" role="img" aria-label="Piring Ishihara" id="plate-canvas"></canvas>
+        <div class="plate-a11y" id="plate-a11y" aria-live="polite"></div>
+        <div class="plate-type-badge" id="plate-type"></div>
+      </div>
+
+      <div class="quiz-panel">
+        <div class="question-meta" id="question-meta">Soal 1 dari 20</div>
+        <h2 class="question-text">Angka berapa yang kamu lihat?</h2>
+
+        <div class="options-grid" id="options-grid" role="group" aria-label="Pilihan jawaban"></div>
+
+        <div class="feedback-wrap" id="feedback-wrap" aria-live="polite">
+          <div class="feedback-icon" id="feedback-icon"></div>
+          <div class="feedback-text" id="feedback-text"></div>
+        </div>
+
+        <button class="btn-next" id="btn-next" style="display:none;">
+          Lanjut <span class="btn-arrow">→</span>
+        </button>
+      </div>
+    </main>
+
+    <div class="dot-nav" id="dot-nav" aria-label="Progres soal" role="list"></div>
+  </div>
+
+  <!-- SCREEN: RESULT -->
+  <div id="screen-result" class="screen">
+    <div class="result-bg">
+      <div class="blob blob-r1"></div>
+      <div class="blob blob-r2"></div>
+    </div>
+    <div class="result-content">
+      <div class="result-score-ring" id="result-ring">
+        <svg viewBox="0 0 120 120" class="ring-svg">
+          <circle cx="60" cy="60" r="50" class="ring-bg" />
+          <circle cx="60" cy="60" r="50" class="ring-fill" id="ring-fill" />
+        </svg>
+        <div class="ring-inner">
+          <span class="ring-num" id="ring-num">0</span>
+          <span class="ring-denom">/20</span>
+        </div>
+      </div>
+
+      <h2 class="result-title" id="result-title">Penglihatan Normal</h2>
+      <p class="result-subtitle" id="result-subtitle">Kamu berhasil mengenali semua warna dengan baik.</p>
+
+      <div class="result-breakdown" id="result-breakdown">
+        <div class="breakdown-item" id="bd-protan">
+          <div class="bd-label">Protan <span class="bd-tag">(Merah)</span></div>
+          <div class="bd-bar-wrap"><div class="bd-bar" id="bar-protan"></div></div>
+          <div class="bd-score" id="score-protan">-</div>
+        </div>
+        <div class="breakdown-item" id="bd-deutan">
+          <div class="bd-label">Deutan <span class="bd-tag">(Hijau)</span></div>
+          <div class="bd-bar-wrap"><div class="bd-bar" id="bar-deutan"></div></div>
+          <div class="bd-score" id="score-deutan">-</div>
+        </div>
+        <div class="breakdown-item" id="bd-tritan">
+          <div class="bd-label">Tritan <span class="bd-tag">(Biru)</span></div>
+          <div class="bd-bar-wrap"><div class="bd-bar" id="bar-tritan"></div></div>
+          <div class="bd-score" id="score-tritan">-</div>
+        </div>
+      </div>
+
+      <div class="result-advice" id="result-advice"></div>
+
+      <div class="result-actions">
+        <button class="btn-primary" id="btn-share">Bagikan Hasil</button>
+        <button class="btn-ghost" id="btn-retry">Ulangi Tes</button>
+      </div>
+
+      <div class="result-note">
+        Hasil ini bukan diagnosis klinis. Untuk kepastian, lakukan tes Ishihara lengkap (38 piring) bersama dokter mata.
+      </div>
+    </div>
+  </div>
+
+  <!-- SHARE TOAST -->
+  <div class="toast" id="toast">Hasil disalin ke clipboard!</div>
+
+  <!-- CREDIT -->
+  <footer class="credit">
+    Dibuat oleh <strong>Agus Satria Adhitama</strong> · <span class="credit-mono">pure HTML / CSS / JS</span>
+  </footer>
+
+  <script src="quiz.js"></script>
+</body>
+</html>
