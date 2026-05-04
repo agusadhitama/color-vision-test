@@ -1,6 +1,6 @@
 # Tes Buta Warna - Ishihara Digital
 
-Tes buta warna online berbasis piring Ishihara yang di-generate secara prosedural menggunakan Canvas API. Gratis, cepat, dan tidak memerlukan backend.
+Tes buta warna online berbasis piring Ishihara yang di generate secara prosedural menggunakan Canvas API. Gratis, cepat, dan tidak memerlukan backend.
 
 ## [LINK LIVE KLIK DISINI OM](https://agusadhitama.github.io/color-vision-test/)
 
